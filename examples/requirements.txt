@@ -6,7 +6,7 @@ colorlog==6.12.0
 contourpy==1.4.0
 coreforecast==0.0.20
 cycler==0.12.1
-fonttools==4.68.0
+fonttools==4.69.1
 formulaic==1.2.2
 fsspec==2026.9.0
 fugue==0.9.9
