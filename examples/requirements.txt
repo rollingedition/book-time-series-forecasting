@@ -19,7 +19,7 @@ mako==1.4.3
 markupsafe==3.0.4
 matplotlib==3.11.2
 mlforecast==1.1.0
-narwhals==2.30.0
+narwhals==2.31.0
 numpy==2.5.5
 optuna==5.1.0
 packaging==26.4
