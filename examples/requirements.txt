@@ -26,7 +26,7 @@ packaging==26.4
 pandas==2.3.3
 patsy==1.0.3
 pillow==13.0.0
-prophet==1.5.0
+prophet==1.6.0
 pyarrow==26.0.1
 pyparsing==3.3.3
 python-dateutil==4.0.0
