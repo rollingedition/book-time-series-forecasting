@@ -1,5 +1,8 @@
 # Spoken descriptions for chapter 9 (W-54 to W-56). Narration reads these in place of the code, output and table.
 
+[terms]
+"AAAI-27" = "triple A I twenty-seven"
+
 [examples.prophet-holiday-decision]
 say = "The code fits Prophet to each client's history of the eight clients of SUBSET8, on eleven decision windows: four ordinary days in November and early December 2014, and seven holidays from April to December 2014. It fits once with the Portuguese holiday table and once without it. It scores both on the book's MASE scale beside seasonal naive, on the same hours, and prints how many hours the two variants forecast differently and which variant the rule keeps. The table is kept only if it lowers the mean MASE, and the verdict is {{out:prophet-holiday-decision:holiday table kept}}."
 
