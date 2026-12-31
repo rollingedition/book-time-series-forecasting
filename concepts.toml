@@ -10,7 +10,9 @@ definition = "A forecast here is the expected demand of one client in each hour,
 section = "the-case-and-its-data"
 
 [concepts.relations]
-part-of = ["window"]
+part-of = ["window", "forecast-log"]
+computed-from = ["history"]
+contrasts-with = ["https://rollingedition.com/concepts/causal-inference/counterfactual"]
 
 [[concepts]]
 id = "cutoff"
@@ -23,6 +25,7 @@ example = "seasonal-naive-next-day"
 [concepts.relations]
 part-of = ["window"]
 prerequisite-of = ["history"]
+close-to = ["https://rollingedition.com/concepts/feature-engineering/prediction-time"]
 
 [[concepts]]
 id = "horizon"
@@ -34,6 +37,7 @@ example = "seasonal-naive-next-day"
 
 [concepts.relations]
 part-of = ["window"]
+prerequisite-of = ["recursive-prediction"]
 
 [[concepts]]
 id = "window"
@@ -133,6 +137,9 @@ definition = "A score turns the errors of a set of forecasts into one number."
 section = "score-on-a-held-out-week"
 example = "seasonal-naive-next-day"
 
+[concepts.relations]
+prerequisite-of = ["backtest"]
+
 [[concepts]]
 id = "error"
 term = "error"
@@ -172,7 +179,7 @@ example = "seasonal-naive-next-day"
 wikidata = "Q29037"
 
 [concepts.relations]
-broader = ["score"]
+broader = ["score", "https://rollingedition.com/concepts/artificial-intelligence/root-mean-square"]
 computed-from = ["time-series-forecasting/error"]
 contrasts-with = ["mae"]
 implemented-by = [{ to = "utilsforecast", versions = ">=0.2" }]
@@ -255,6 +262,8 @@ wikidata = "Q6803610"
 [concepts.relations]
 computed-from = ["scaled-error"]
 implemented-by = [{ to = "utilsforecast", versions = ">=0.2" }]
+broader = ["score"]
+contrasts-with = ["mae"]
 
 [[concepts]]
 id = "one-step-naive-error"
@@ -286,6 +295,9 @@ definition = "A masked reading is neither zero nor a copy; it is missing."
 section = "take-the-mase-scale-from-history"
 example = "mase-scale-leak-check"
 
+[concepts.relations]
+prerequisite-of = ["fill"]
+
 [[concepts]]
 id = "leakage"
 term = "leakage"
@@ -296,6 +308,10 @@ section = "keep-the-future-out-of-history"
 example = "history-cut-check"
 
 wikidata = "Q85776087"
+
+[concepts.relations]
+prerequisite-of = ["poisoning-check", "shift-test"]
+
 [[concepts]]
 id = "fill"
 term = "fill"
@@ -314,6 +330,9 @@ context = "model-evaluation"
 definition = "The shift test compares a feature computed from the history cut at the cutoff with the same feature computed from the whole series."
 section = "check-a-backtest-for-leakage"
 example = "leakage-shift-check"
+
+[concepts.relations]
+computed-from = ["feature"]
 
 [[concepts]]
 id = "trailing-mean"
@@ -357,7 +376,8 @@ definition = "The level of a series is its typical reading"
 section = "why-a-statistical-model-comes-next"
 
 [concepts.relations]
-part-of = ["time-series"]
+part-of = ["time-series", "exponential-smoothing"]
+prerequisite-of = ["trend"]
 
 [[concepts]]
 id = "trend"
@@ -367,7 +387,7 @@ definition = "the trend is the slow drift of the level"
 section = "why-a-statistical-model-comes-next"
 
 [concepts.relations]
-part-of = ["ets"]
+part-of = ["ets", "prophet"]
 
 [[concepts]]
 id = "season"
@@ -377,7 +397,7 @@ definition = "the season is the shape that repeats in each cycle, here the daily
 section = "why-a-statistical-model-comes-next"
 
 [concepts.relations]
-part-of = ["ets"]
+part-of = ["ets", "prophet"]
 
 [[concepts]]
 id = "statistical-model"
@@ -398,6 +418,9 @@ context = "time-series-forecasting"
 definition = "A per-client model is one fit for each client, on that client's history alone, so the cost is one fit per client per window."
 section = "why-a-statistical-model-comes-next"
 example = "autoets-subset-backtest"
+
+[concepts.relations]
+broader = ["local-method"]
 
 [[concepts]]
 id = "exponential-smoothing"
@@ -442,6 +465,10 @@ section = "fit-a-fixed-seasonal-arima"
 example = "arima-subset-backtest"
 
 wikidata = "Q2566298"
+
+[concepts.relations]
+prerequisite-of = ["autoarima"]
+
 [[concepts]]
 id = "differencing"
 term = "differencing"
@@ -531,8 +558,9 @@ definition = "Training rows are the hours of the history before the cutoff, each
 section = "turn-history-into-features"
 
 [concepts.relations]
-part-of = ["feature-table"]
+part-of = ["feature-table", "https://rollingedition.com/concepts/model-evaluation/training-set"]
 contrasts-with = ["forecast-row"]
+computed-from = ["history"]
 
 [[concepts]]
 id = "forecast-row"
@@ -581,6 +609,7 @@ example = "lgbm-feature-sets"
 
 [concepts.relations]
 broader = ["time-series-forecasting/window"]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/validation-split"]
 
 [[concepts]]
 id = "pooled-mae"
@@ -592,6 +621,7 @@ example = "lgbm-feature-sets"
 
 [concepts.relations]
 contrasts-with = ["mean-per-client-mase"]
+broader = ["mae"]
 
 [[concepts]]
 id = "mean-per-client-mase"
@@ -615,6 +645,7 @@ applies_to = ["mlforecast"]
 
 [concepts.relations]
 implemented-by = [{ to = "mlforecast" }]
+computed-from = ["history"]
 
 [[concepts]]
 id = "recursive-prediction"
@@ -727,6 +758,9 @@ definition = "A client's share is its readings summed over its own history, the 
 section = "split-a-total-by-share"
 example = "total-split-by-share"
 
+[concepts.relations]
+computed-from = ["history"]
+
 [[concepts]]
 id = "oracle-check"
 term = "oracle check"
@@ -746,6 +780,10 @@ definition = "A prediction interval gives a lower and an upper bound for each ho
 section = "why-one-number-is-not-enough"
 
 wikidata = "Q1106171"
+
+[concepts.relations]
+prerequisite-of = ["conformal-prediction"]
+
 [[concepts]]
 id = "level"
 term = "level"
@@ -777,6 +815,7 @@ example = "conformal-earlier-windows"
 
 [concepts.relations]
 prerequisite-of = ["conformal-prediction"]
+broader = ["time-series-forecasting/error"]
 
 [[concepts]]
 id = "conformal-prediction"
@@ -811,6 +850,8 @@ example = "conformal-decision-windows"
 
 [concepts.relations]
 measured-from = ["prediction-interval"]
+broader = ["score"]
+computed-from = ["model-evaluation/level"]
 
 [[concepts]]
 id = "finite-sample-levels"
@@ -847,6 +888,9 @@ definition = "The quantile loss is `tau * (y - q)` when the reading `y` is at or
 section = "choose-the-level-from-the-cost-of-error"
 example = "buy-ahead-level-by-cost"
 
+[concepts.relations]
+broader = ["score"]
+
 [[concepts]]
 id = "prophet"
 term = "Prophet"
@@ -858,6 +902,8 @@ applies_to = ["prophet"]
 
 [concepts.relations]
 implemented-by = [{ to = "prophet" }]
+broader = ["per-client-model"]
+contrasts-with = ["foundation-model"]
 
 [[concepts]]
 id = "maximum-a-posteriori-estimate"
@@ -886,6 +932,9 @@ context = "time-series-forecasting"
 definition = "A foundation model is trained once on many series and then applied to a context, here with no fitting on that series."
 section = "load-a-recorded-foundation-model"
 
+[concepts.relations]
+contrasts-with = ["https://rollingedition.com/concepts/supervised-learning/tabular-foundation-model"]
+
 [[concepts]]
 id = "chronos-2"
 term = "Chronos-2"
@@ -896,6 +945,7 @@ example = "recorded-chronos2-score"
 
 [concepts.relations]
 broader = ["foundation-model"]
+implemented-by = ["chronos-forecasting"]
 
 [[concepts]]
 id = "cross-learning"
@@ -903,6 +953,9 @@ term = "cross-learning"
 context = "time-series-forecasting"
 definition = "Cross-learning, which would let one series inform another, is off by default"
 section = "load-a-recorded-foundation-model"
+
+[concepts.relations]
+part-of = ["chronos-2"]
 
 [[concepts]]
 id = "nhits"
@@ -912,6 +965,10 @@ definition = "NHITS is a neural forecaster from the neuralforecast library, whic
 section = "why-this-edition-has-no-neural-model"
 example = "recorded-nhits-score"
 
+[concepts.relations]
+contrasts-with = ["chronos-2"]
+implemented-by = ["neuralforecast"]
+
 [[concepts]]
 id = "refit"
 term = "refit"
@@ -919,6 +976,9 @@ context = "time-series-forecasting"
 definition = "A refit re-estimates the model's parameters on the history known at a cutoff."
 section = "refit-on-a-schedule"
 example = "refit-cadence-decision"
+
+[concepts.relations]
+computed-from = ["history"]
 
 [[concepts]]
 id = "forecast-log"
@@ -949,7 +1009,7 @@ section = "score-the-log-as-actuals-arrive"
 example = "drift-flag-rolling"
 
 [concepts.relations]
-computed-from = ["mase"]
+computed-from = ["mase", "forecast-log"]
 
 [[concepts]]
 id = "forward-fill"
@@ -957,6 +1017,9 @@ term = "forward fill"
 definition = "Forward fill repeats the last reading that arrived."
 section = "score-the-log-as-actuals-arrive"
 example = "late-fill-decision"
+
+[concepts.relations]
+computed-from = ["history"]
 
 [[concepts]]
 id = "flag"
@@ -967,7 +1030,7 @@ section = "flag-drift-against-the-backtest"
 example = "drift-flag-rolling"
 
 [concepts.relations]
-computed-from = ["daily-mase"]
+computed-from = ["daily-mase", "calibration-window"]
 
 [[concepts]]
 id = "retiring-a-model"
