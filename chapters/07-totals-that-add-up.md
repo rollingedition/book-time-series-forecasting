@@ -16,7 +16,9 @@ The check matters because the supplier buys against the total, not against each 
 
 Coherent forecasts add up across the levels of a hierarchy: the forecasts for the parts, such as each store, sum to the forecast for the whole. Forecasts made separately for each level usually don't. Here the parts are the clients, and the whole is their total. Hyndman and Athanasopoulos's [*Forecasting: Principles and Practice*, 3rd ed., chapter 11](https://otexts.com/fpp3/hierarchical.html) names several ways to make forecasts coherent, and two matter here.
 
-*Bottom-up* forecasting is a way to forecast a hierarchy, such as stores within regions: forecast every series at the lowest level, then add the forecasts up for each higher level. The totals then always agree with their parts. Here the lowest level is the clients, and the only level above them is the total. *Top-down* forecasts the top, the total, and splits it down by proportions. This chapter uses the two names only in those senses.
+*Bottom-up* forecasting is a way to forecast a hierarchy, such as stores within regions: forecast every series at the lowest level, then add the forecasts up for each higher level. The totals then always agree with their parts. Here the lowest level is the clients, and the only level above them is the total.
+
+*Top-down* forecasting is a way to forecast a hierarchy, such as stores within regions: forecast the total at the top, then divide it among the parts by proportions, often taken from past data. The parts then always add up to the total. Here the parts are the clients again. This chapter uses the two names only in those senses.
 
 Coherence is a constraint, not a measure of accuracy. A total that adds up can still be worse than one that does not. So this chapter scores the total and each client separately, and it never accepts a forecast because its parts agree.
 
