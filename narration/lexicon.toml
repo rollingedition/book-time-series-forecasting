@@ -45,6 +45,7 @@
 "SeasonalNaive" = "seasonal naive"
 "|y(t) - y(t - 24)|" = "the absolute difference between y at t and y at t minus 24"
 "|actual(t) - forecast(t)|" = "the absolute error at t"
+"AAN" = "A A N"
 "ZZA" = "Z Z A"
 "ZZZ" = "Z Z Z"
 "PT" = "P T, for Portugal"
