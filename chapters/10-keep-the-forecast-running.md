@@ -16,7 +16,7 @@ A forecast says what the readings will do. It does not say why they do it. The l
 
 ## Refit on a schedule {#refit-on-a-schedule}
 
-A refit re-estimates the model's parameters on the history known at a cutoff. Between refits, the model keeps its trees. Each forecast still reads the most recent readings to build its lag inputs, so the forecast reflects the last hours even when the trees do not.
+A refit is fitting a forecasting model again on data that includes newer readings, so that its parameters keep up with change. It's often done on a schedule, such as once a week, and between refits the parameters stay as they are. Here the parameters are the model's trees, estimated again on the history known at a cutoff. Each forecast still reads the most recent readings to build its lag inputs, so the forecast reflects the last hours even when the trees do not.
 
 One detail is often missed. mlforecast {{version:mlforecast}} fits each client's scaling again whenever it predicts from a new history: `predict` with `new_df` fits the target transforms on that history (`forecast.py` lines 1374 to 1412, and `core.py` lines 536 to 540 of the pinned release). Each client's mean and spread therefore come from the history known at every cutoff, and only the trees wait for a refit. That is not leakage, because that history is known at the cutoff.
 
@@ -113,7 +113,7 @@ One day is not a verdict. A single high day can come from a holiday, a storm or 
 
 ## Know when to retire a model {#know-when-to-retire-a-model}
 
-Retiring a model means stopping its use and replacing it. A refit is the lighter move, and it comes first. This chapter names three triggers for either move, and each one reads a number the loop already logs. They are sustained drift, an uncovered band, and a change in a library the model depends on.
+Retiring a model is taking it out of use for good, usually after another has taken over its work. A common reason is that its errors stay high even after it's fitted again on newer data. A refit is the lighter move, and it comes first. This chapter names three triggers for either move, and each one reads a number the loop already logs. They are sustained drift, an uncovered band, and a change in a library the model depends on.
 
 In this book, sustained drift is a rise in a model's error that lasts for several periods in a row, with no passing cause such as a holiday. It is a sign that the data has changed, and that the model needs retraining or replacing. As the first retirement trigger, it means flags on consecutive days with no calendar cause.
 

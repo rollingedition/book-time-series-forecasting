@@ -40,7 +40,7 @@ A forecast says what demand is likely to be. It does not say why. The data recor
 
 ## Load one client's hourly demand {#load-one-clients-demand}
 
-A time series is a sequence of readings in time order. In the book's file, each row is one client in one hour, and each client's hours are in time order. To load one client, keep that client's rows. The helper `load` in `examples/lib/electricity.py` does that and returns four columns. `unique_id` names the client. `ds` is the hour. `y` is the energy used in that hour, in kWh. `quirk` tells you whether the row needs special handling.
+A time series is a sequence of readings of one quantity in time order, such as a shop's sales each day or a home's electricity use each hour. The order matters, because what comes next often depends on what came before. In the book's file, each row is one client in one hour, and each client's hours are in time order. To load one client, keep that client's rows. The helper `load` in `examples/lib/electricity.py` does that and returns four columns. `unique_id` names the client. `ds` is the hour. `y` is the energy used in that hour, in kWh. `quirk` tells you whether the row needs special handling.
 
 The `ds` column is the start of the hour, in local clock time with no time zone. The data card gives this label, and the book's examples treat the index as one naive hourly index. Each row's `quirk` is one of four labels:
 
@@ -71,7 +71,7 @@ The rest of this chapter can leave the clock-change rows alone for that reason. 
 
 The first forecast is the simplest one to make, and every later forecast has to beat it. It uses the case's cutoff and horizon from [the case and its data](#the-case-and-its-data), and the history that [loading one client](#load-one-clients-demand) describes.
 
-Seasonal naive says that each future value equals the last observed value from the same season. Hyndman and Athanasopoulos define it for a season of any length `m`: the forecast for a future value is the value observed one season earlier ([Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, ch. 5](https://otexts.com/fpp3/toolbox.html#sec-simple-methods)). With hourly data and a daily cycle, the season is 24 hours, so the forecast for an hour of tomorrow is the reading at the same hour today. In this book's notation, the forecast for hour `t` is `y(t - 24)`.
+Seasonal naive is a simple forecast that predicts each future value to be the last one observed at the same point in the season, such as the same hour yesterday. It's used as a baseline that other forecasts have to beat. Hyndman and Athanasopoulos define it for a season of any length `m`: the forecast for a future value is the value observed one season earlier ([Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*, ch. 5](https://otexts.com/fpp3/toolbox.html#sec-simple-methods)). With hourly data and a daily cycle, the season is 24 hours, so the forecast for an hour of tomorrow is the reading at the same hour today. In this book's notation, the forecast for hour `t` is `y(t - 24)`.
 
 Nothing in this rule is fitted. The forecast is a copy of the data, so it needs no estimation step. It never reads ahead of its cutoff, whichever cutoff it is. For each hour from the cutoff to 23 hours after it, `t - 24` falls between 24 hours before the cutoff and the hour before it, so the copy uses only history.
 
@@ -109,7 +109,7 @@ The counts match the baseline's, so the two scores cover the same {{out:autoets-
 
 ## Score both on a held-out week {#score-on-a-held-out-week}
 
-Both examples have now made 7 day-ahead forecasts, from the two sections above. A score turns the errors of a set of forecasts into one number. A forecast's error is the actual value minus the forecast for the same period. A positive error means the forecast was too low, and a negative one that it was too high. Here each error is one hour's: the actual demand minus the forecast, in kWh. This chapter uses two scores.
+Both examples have now made 7 day-ahead forecasts, from the two sections above. A score, in forecasting, is one number that sums up how good a set of forecasts was against what happened, such as the average size of the misses. Two methods' scores compare fairly only on the same series and periods, forecast equally far ahead. It's computed from the forecasts' errors. A forecast's error is the actual value minus the forecast for the same period. A positive error means the forecast was too low, and a negative one that it was too high. Here each error is one hour's: the actual demand minus the forecast, in kWh. This chapter uses two scores.
 
 Mean absolute error (MAE) is the average distance between predictions and actual values, ignoring whether each was too high or too low. It is in the same unit as the data, and large misses count for less than in squared-error measures. As a formula, `MAE = mean(abs(actual - forecast))`.
 

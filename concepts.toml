@@ -54,7 +54,7 @@ part-of = ["backtest"]
 id = "time-series"
 term = "time series"
 context = "time-series-forecasting"
-definition = "A time series is a sequence of readings in time order."
+definition = "A time series is a sequence of readings of one quantity in time order, such as a shop's sales each day or a home's electricity use each hour. The order matters, because what comes next often depends on what came before."
 section = "load-one-clients-demand"
 example = "load-lead-client"
 
@@ -85,7 +85,7 @@ id = "seasonal-naive"
 term = "seasonal naive"
 aliases = ["SeasonalNaive"]
 context = "time-series-forecasting"
-definition = "Seasonal naive says that each future value equals the last observed value from the same season."
+definition = "Seasonal naive is a simple forecast that predicts each future value to be the last one observed at the same point in the season, such as the same hour yesterday. It's used as a baseline that other forecasts have to beat."
 formula = "y(t - 24)"
 section = "forecast-with-seasonal-naive"
 example = "seasonal-naive-next-day"
@@ -133,7 +133,7 @@ part-of = ["autoets"]
 id = "score"
 term = "score"
 context = "model-evaluation"
-definition = "A score turns the errors of a set of forecasts into one number."
+definition = "A score, in forecasting, is one number that sums up how good a set of forecasts was against what happened, such as the average size of the misses. Two methods' scores compare fairly only on the same series and periods, forecast equally far ahead."
 section = "score-on-a-held-out-week"
 example = "seasonal-naive-next-day"
 
@@ -403,7 +403,7 @@ part-of = ["ets", "prophet"]
 id = "statistical-model"
 term = "statistical model"
 context = "time-series-forecasting"
-definition = "A statistical model describes how each reading follows from the state of a series or from earlier readings, estimates that from the history, and projects it over the horizon."
+definition = "A statistical model, in forecasting, describes in equations how each value in a series comes from what went before it, with random error added. The numbers in the equations are estimated from past data, and the model then carries the pattern forward as its forecast."
 section = "why-a-statistical-model-comes-next"
 example = "autoets-subset-backtest"
 
@@ -415,7 +415,7 @@ contrasts-with = ["seasonal-naive"]
 id = "per-client-model"
 term = "per-client model"
 context = "time-series-forecasting"
-definition = "A per-client model is one fit for each client, on that client's history alone, so the cost is one fit per client per window."
+definition = "In this book, a per-client model is a forecasting model fitted to one client's readings alone, so that each client has its own. It learns nothing from the other clients, and the number of fits grows with the number of clients."
 section = "why-a-statistical-model-comes-next"
 example = "autoets-subset-backtest"
 
@@ -459,7 +459,7 @@ prerequisite-of = ["autoets"]
 id = "arima"
 term = "ARIMA"
 context = "time-series-forecasting"
-definition = "An ARIMA model writes the next reading as a weighted sum of earlier readings and earlier errors, after differencing"
+definition = "ARIMA, short for autoregressive integrated moving average, is a family of forecasting models that predict a series' next value as a weighted sum of its past values and past errors. If needed, the model works on the changes between values instead of the values themselves."
 formula = "ARIMA(p,d,q)(P,D,Q)[m]"
 section = "fit-a-fixed-seasonal-arima"
 example = "arima-subset-backtest"
@@ -473,7 +473,7 @@ prerequisite-of = ["autoarima"]
 id = "differencing"
 term = "differencing"
 context = "time-series-forecasting"
-definition = "differencing: subtracting an earlier reading from each reading, the one immediately before it or the one a season earlier"
+definition = "Differencing, in time series, replaces each value with its change from an earlier one: the value one step before, which takes out a trend, or the one a season earlier, such as the same hour yesterday, which takes out a repeating pattern. What's left is steadier, and easier for a model to fit."
 section = "fit-a-fixed-seasonal-arima"
 
 [concepts.relations]
@@ -675,7 +675,7 @@ id = "local-method"
 term = "local method"
 aliases = ["local methods"]
 context = "time-series-forecasting"
-definition = "local methods, which fit each series on its own"
+definition = "A local method, in forecasting many time series, fits each series on its own, with its own parameters. It learns nothing from the other series, unlike a global model, which is fitted to all of them together."
 section = "one-model-for-many-clients"
 
 [[concepts]]
@@ -725,7 +725,7 @@ id = "top-down"
 term = "top-down"
 aliases = ["top-down split"]
 context = "time-series-forecasting"
-definition = "Top-down forecasts the top, the total, and splits it down by proportions."
+definition = "Top-down forecasting is a way to forecast a hierarchy, such as stores within regions: forecast the total at the top, then divide it among the parts by proportions, often taken from past data. The parts then always add up to the total."
 section = "why-the-total-needs-a-check"
 example = "total-split-by-share"
 
@@ -844,7 +844,7 @@ broader = ["window"]
 id = "interval-score"
 term = "interval score"
 context = "model-evaluation"
-definition = "The interval score adds a band's width to a penalty for each reading that misses the band, the penalty growing with the distance of the miss and scaled by 2 over the miss rate the level allows"
+definition = "The interval score measures how good a prediction interval is: its width, plus a penalty when the actual value falls outside it, larger the further out the value is and the surer the interval claims to be. Lower is better, which rewards narrow intervals that hold the actual values as often as they claim."
 section = "calibrate-on-earlier-windows"
 example = "conformal-decision-windows"
 
@@ -973,7 +973,7 @@ implemented-by = ["neuralforecast"]
 id = "refit"
 term = "refit"
 context = "time-series-forecasting"
-definition = "A refit re-estimates the model's parameters on the history known at a cutoff."
+definition = "A refit is fitting a forecasting model again on data that includes newer readings, so that its parameters keep up with change. It's often done on a schedule, such as once a week, and between refits the parameters stay as they are."
 section = "refit-on-a-schedule"
 example = "refit-cadence-decision"
 
@@ -1037,7 +1037,7 @@ id = "retiring-a-model"
 term = "retiring a model"
 aliases = ["retire a model"]
 context = "time-series-forecasting"
-definition = "Retiring a model means stopping its use and replacing it."
+definition = "Retiring a model is taking it out of use for good, usually after another has taken over its work. A common reason is that its errors stay high even after it's fitted again on newer data."
 section = "know-when-to-retire-a-model"
 
 [concepts.relations]
